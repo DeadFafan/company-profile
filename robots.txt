@@ -1,0 +1,14 @@
+# ========================================
+# robots.txt - SEO Configuration
+# ========================================
+
+User-agent: *
+Allow: /
+
+# Disallow admin area
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /assets/uploads/
+
+# Sitemap
+Sitemap: http://yourwebsite.com/sitemap.xml

@@ -1,0 +1,10 @@
+# PHP Temporary Files
+*.log
+*.tmp
+/vendor/
+/composer.lock
+/composer.json
+
+# File Koneksi Database (HARUS DIHINDARI UNTUK DI UPLOAD)
+# Berdasarkan struktur Anda:
+/includes/koneksi.php

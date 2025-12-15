@@ -1,0 +1,293 @@
+# Company Profile Website - Complete Installation Guide
+
+## 📋 Overview
+A fully functional, SEO-optimized company profile website built with Native PHP, MySQL, and Bootstrap 5. Features include complete admin panel with CRUD operations, vendor management, blog system, news, video gallery, and career postings.
+
+## 🎯 Key Features
+
+### Frontend
+- ✅ **Semantic HTML5** structure for best SEO
+- ✅ **Responsive Design** with Bootstrap 5 (Mobile-First)
+- ✅ **Dynamic Navigation** with active link indicators
+- ✅ **Services/Products** management from database
+- ✅ **Blog & News** system with categories
+- ✅ **Video Gallery** with YouTube integration
+- ✅ **Vendor Registration** form with file upload
+- ✅ **Contact Form** with Google Maps integration
+- ✅ **Sticky CTA Button** and Scroll to Top
+- ✅ **SEO Meta Tags** on all pages
+- ✅ **Primary Color**: #0049A9, Font: Poppins
+
+### Backend Admin Panel
+- ✅ **Secure Login** with session management
+- ✅ **Dashboard** with statistics
+- ✅ **CRUD Operations** for Blog, News, Videos, Careers
+- ✅ **Vendor Management** (Read-only list)
+- ✅ **Image Upload** functionality
+- ✅ **SEO Fields** for each content type
+
+## 🗂️ Project Structure
+
+```
+/project-root/
+├── /admin/                      # Admin panel files
+│   ├── /includes/
+│   │   ├── admin_header.php     # Admin header template
+│   │   ├── admin_sidebar.php    # Admin sidebar navigation
+│   │   └── admin_footer.php     # Admin footer template
+│   ├── login.php                # Admin login page
+│   ├── logout.php               # Logout handler
+│   ├── dashboard.php            # Admin dashboard
+│   ├── blog.php                 # Blog CRUD
+│   ├── berita.php               # News CRUD (similar to blog.php)
+│   ├── video.php                # Video CRUD
+│   ├── karir.php                # Career CRUD
+│   └── vendor.php               # Vendor list (read-only)
+│
+├── /assets/
+│   ├── /css/
+│   │   └── custom.css           # Custom stylesheet
+│   ├── /js/
+│   │   └── custom.js            # Custom JavaScript
+│   ├── /img/                    # Images folder
+│   └── /uploads/                # Upload folder for documents
+│
+├── /includes/
+│   ├── koneksi.php              # Database connection
+│   ├── header.php               # Frontend header
+│   └── footer.php               # Frontend footer
+│
+├── /pages/                      # Frontend pages
+│   ├── about.php                # About Us page
+│   ├── jasa.php                 # Services page
+│   ├── blog.php                 # Blog listing
+│   ├── blog-detail.php          # Blog detail page
+│   ├── berita.php               # News listing
+│   ├── berita-detail.php        # News detail page
+│   ├── video.php                # Video gallery
+│   └── vendor.php               # Vendor registration
+│
+└── index.php                    # Homepage
+
+```
+
+## 🚀 Installation Steps
+
+### Step 1: Prerequisites
+- **PHP** 7.4 or higher
+- **MySQL** 5.7 or higher
+- **Apache** web server (XAMPP/WAMP/LAMP)
+- Basic knowledge of PHP and MySQL
+
+### Step 2: Database Setup
+
+1. Create a new database:
+```sql
+CREATE DATABASE company_profile CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+2. Import the complete SQL schema provided in the `database.sql` artifact
+
+3. Default admin credentials:
+   - **Username**: admin
+   - **Password**: admin123
+
+### Step 3: File Configuration
+
+1. Extract all files to your web server directory (e.g., `htdocs/project-root/`)
+
+2. Update `/includes/koneksi.php` with your database credentials:
+```php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');         // Your MySQL username
+define('DB_PASS', '');             // Your MySQL password
+define('DB_NAME', 'company_profile');
+```
+
+3. Update `$base_url` in `/includes/koneksi.php`:
+```php
+$base_url = 'http://localhost/project-root/';
+```
+
+### Step 4: Create Required Folders
+
+Create these folders with write permissions (777 or 755):
+```bash
+mkdir assets/img
+mkdir assets/uploads
+chmod -R 755 assets/img
+chmod -R 755 assets/uploads
+```
+
+### Step 5: Access the Website
+
+**Frontend**: `http://localhost/project-root/`
+**Admin Panel**: `http://localhost/project-root/admin/login.php`
+
+## 📚 Database Schema
+
+### 8 Main Tables:
+
+1. **pengguna** - Admin users
+2. **layanan** - Products & Services
+3. **proyek** - Projects/Portfolio
+4. **blog** - Blog posts
+5. **berita** - News articles
+6. **video_links** - Video gallery
+7. **mitra_vendor** - Vendor registrations
+8. **karir** - Job postings
+
+## 🎨 Customization Guide
+
+### Change Primary Color
+Edit `/assets/css/custom.css`:
+```css
+:root {
+    --primary-color: #0049A9;  /* Change this value */
+}
+```
+
+### Update Company Information
+Edit `/includes/koneksi.php`:
+```php
+$site_name = 'Your Company Name';
+$site_email = 'info@yourcompany.com';
+$site_phone = '+62 21 1234 5678';
+$site_address = 'Your Address';
+```
+
+### Add Logo
+Replace the placeholder logo image:
+```
+/assets/img/logo-placeholder.png
+```
+
+### Google Maps Integration
+Get a Google Maps API Key and update the iframe in `/index.php`:
+```html
+<iframe src="https://www.google.com/maps/embed?pb=YOUR_API_KEY...">
+```
+
+## 🔐 Security Best Practices
+
+1. **Change Default Admin Password**
+   - Login to admin panel
+   - Navigate to user management
+   - Update password
+
+2. **Update Database Credentials**
+   - Use strong passwords
+   - Never commit credentials to version control
+
+3. **File Upload Security**
+   - Already implemented: file type validation
+   - Consider adding file size limits
+   - Store uploads outside document root if possible
+
+4. **SQL Injection Prevention**
+   - Already implemented: `clean_input()` function
+   - Use prepared statements for additional security
+
+5. **HTTPS**
+   - Enable SSL certificate in production
+   - Update `$base_url` to use HTTPS
+
+## 📱 SEO Optimization Features
+
+### On-Page SEO
+- ✅ Semantic HTML5 structure (`<header>`, `<nav>`, `<main>`, `<article>`, `<section>`)
+- ✅ Single H1 per page with logical H2-H6 hierarchy
+- ✅ Optimized meta title and description tags
+- ✅ Descriptive alt attributes on all images
+- ✅ Clean, SEO-friendly URLs with slugs
+- ✅ Open Graph meta tags for social sharing
+- ✅ Canonical URLs
+- ✅ Structured breadcrumb navigation
+
+### Performance
+- ✅ Mobile-first responsive design
+- ✅ Optimized CSS and JavaScript
+- ✅ Lazy loading for images (optional)
+- ✅ Minified Bootstrap and Font Awesome from CDN
+
+### Best Practices
+- ✅ Fast loading times
+- ✅ Valid HTML5 markup
+- ✅ Accessible navigation
+- ✅ User-friendly URLs
+
+## 🛠️ Admin Panel Features
+
+### Dashboard
+- Statistics overview
+- Quick actions
+- Recent activity
+
+### Content Management
+- **Blog**: Create, edit, delete blog posts
+- **News**: Manage company news
+- **Videos**: Add YouTube/Vimeo videos
+- **Careers**: Post job openings
+
+### Vendor Management
+- View vendor registrations
+- Approve/reject applications
+- Download submitted documents
+
+## 📝 Creating Additional CRUD Pages
+
+Use `admin/blog.php` as a template for other CRUD pages:
+1. Copy `blog.php` to new file (e.g., `berita.php`)
+2. Update table name references
+3. Adjust form fields as needed
+4. Add to sidebar navigation
+
+## 🐛 Troubleshooting
+
+### Database Connection Error
+- Check credentials in `koneksi.php`
+- Ensure MySQL is running
+- Verify database exists
+
+### Image Upload Not Working
+- Check folder permissions (755 or 777)
+- Verify `php.ini` settings: `upload_max_filesize` and `post_max_size`
+- Ensure `/assets/img/` and `/assets/uploads/` exist
+
+### Admin Login Failed
+- Clear browser cookies
+- Verify default credentials: admin/admin123
+- Check session configuration in `php.ini`
+
+### 404 Errors
+- Check `.htaccess` if using Apache
+- Verify `$base_url` setting
+- Ensure all files are in correct directories
+
+## 📞 Support & Contact
+
+For questions or issues:
+- Review this documentation
+- Check PHP error logs
+- Verify database structure
+
+## 🔄 Future Enhancements
+
+Suggested improvements:
+- Add image compression on upload
+- Implement WYSIWYG editor (TinyMCE/CKEditor)
+- Add pagination for blog/news listings
+- Create sitemap.xml generator
+- Add analytics integration
+- Implement caching system
+- Add multilingual support
+
+## 📄 License
+
+This is a custom-built template. Modify and use as needed for your projects.
+
+---
+
+**Version**: 1.0.0  
+**Last Updated**: December 2024  
+**Built with**: PHP, MySQL, Bootstrap 5
